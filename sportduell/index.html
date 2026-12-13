@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sportduell</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; background:#14181C; color:#E6EDF3;
+         font:16px/1.55 -apple-system, "Segoe UI", Roboto, sans-serif;
+         display:flex; justify-content:center; padding:32px 20px 60px; }
+  main { width:100%; max-width:430px; }
+  h1 { font-size:22px; letter-spacing:.18em; color:#7D8A96; font-weight:700; margin:0 0 22px; }
+  .card { background:#1D2429; border-radius:18px; padding:20px; margin-bottom:14px; }
+  .code { font:700 30px/1.2 ui-monospace, Menlo, monospace; color:#5BA8F5;
+          letter-spacing:.08em; word-break:break-all; }
+  .muted { color:#7D8A96; font-size:14px; }
+  a.btn { display:block; text-align:center; text-decoration:none; font-weight:700;
+          border-radius:28px; padding:15px 20px; margin-top:12px; }
+  .primary { background:#5BA8F5; color:#14181C; }
+  .ghost { border:1.5px solid #4FD1A5; color:#4FD1A5; }
+  ul { padding-left:20px; } li { margin:7px 0; }
+  .bars { display:flex; gap:7px; align-items:flex-end; height:46px; margin-bottom:18px; }
+  .bars i { display:block; width:22px; border-radius:11px; }
+</style>
+<main>
+  <div class="bars">
+    <i style="height:40px;background:#5BA8F5"></i>
+    <i style="height:26px;background:#4FD1A5"></i>
+  </div>
+  <h1>SPORTDUELL</h1>
+
+  <div class="card">
+    <div class="muted" style="margin-bottom:6px">Dein Einladungscode</div>
+    <div class="code" id="code">–</div>
+    <a class="btn primary" id="open" href="#">In der App öffnen</a>
+    <a class="btn ghost" href="../Sportduell.apk" download>App herunterladen (Android)</a>
+  </div>
+
+  <div class="card">
+    <p style="margin-top:0"><b>Worum es geht:</b> Liegestütze und Planke, zu zweit.
+       Verglichen wird nicht die rohe Zahl, sondern <b>wie viel Prozent vom eigenen
+       Tagesziel</b> jeder schafft.</p>
+    <ul class="muted">
+      <li>Du nimmst dir 100 Liegestütze vor, er 10 — schafft er seine 10, steht er bei
+          100 % und liegt vor dir.</li>
+      <li>Punkte je Tag: dabei 1 · Tagesziel 3 · ab 150 % +1 · Tagessieg 2 ·
+          Zielserie ab 3 Tagen +1.</li>
+      <li>Nach jedem Satz läuft eine Pause, deren Länge sich nach der Satzgröße richtet.</li>
+    </ul>
+    <p class="muted" style="margin-bottom:0">Installieren: APK herunterladen, öffnen,
+       Installation aus unbekannter Quelle einmalig erlauben. Dann diesen Link noch einmal
+       antippen — oder den Code oben in der App unter „Code eingeben“ eintragen.</p>
+  </div>
+</main>
+<script>
+  var c = new URLSearchParams(location.search).get("c") || "";
+  c = c.replace(/[^a-z2-9]/gi, "").toLowerCase();
+  document.getElementById("code").textContent = c || "— kein Code im Link —";
+  document.getElementById("open").href =
+    "intent://itsukewatanabe.github.io/sportduell/?c=" + encodeURIComponent(c) +
+    "#Intent;scheme=https;package=com.sportduell;end";
+</script>
+</html>

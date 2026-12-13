@@ -1,10 +1,26 @@
 [
   {
-    "relation": ["delegate_permission/common.handle_all_urls"],
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
     "target": {
       "namespace": "android_app",
       "package_name": "com.schachduell",
-      "sha256_cert_fingerprints": ["99:E9:2E:FB:91:31:F0:D8:15:40:7B:D7:F0:48:BD:BF:C6:5A:10:54:18:49:4F:D1:2D:01:85:E3:68:1D:97:E5"]
+      "sha256_cert_fingerprints": [
+        "99:E9:2E:FB:91:31:F0:D8:15:40:7B:D7:F0:48:BD:BF:C6:5A:10:54:18:49:4F:D1:2D:01:85:E3:68:1D:97:E5"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.sportduell",
+      "sha256_cert_fingerprints": [
+        "EC:EB:F6:B3:80:27:69:81:99:BB:75:C5:57:13:37:F3:C4:B0:CC:F2:BB:D1:F5:35:32:6F:49:DA:33:02:62:90"
+      ]
     }
   }
 ]
